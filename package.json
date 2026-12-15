@@ -1,0 +1,30 @@
+{
+  "name": "playfy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "YouTube -> MP3 permanent library with web streaming player (self-hosted)",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w client && npm run build -w server",
+    "start": "node server/dist/index.js",
+    "test:smoke": "cd server && npx tsx src/__tests__/p0-smoke.ts",
+    "test:e2e": "cd server && npx tsx src/__tests__/p1-ingest.ts",
+    "test:api": "cd server && npx tsx src/__tests__/api-features.ts",
+    "init:env": "node scripts/init-env.mjs",
+    "hash-password": "node scripts/hash-password.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

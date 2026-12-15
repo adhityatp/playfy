@@ -1,7 +1,7 @@
 # Playfy
 
 Streaming lagu yang diambil dari YouTube → MP3, disimpan permanen di server sendiri
-(192.168.88.92, port 3010, LAN-only).
+(127.0.0.1, port 3010, LAN-only).
 
 Alur: **menu admin** → tempel link YouTube → submit → konversi otomatis di background →
 **frontend auto grouping by artist** + **grup manual** buatan user → diputar lewat player
@@ -70,7 +70,7 @@ cd /root/playfy
 npm install                 # sekali
 npm run init:env            # buat .env + tampilkan kredensial admin (sekali)
 npm run build               # client (vite) + server (tsup)
-npm start                   # http://192.168.88.92:3010
+npm start                   # http://127.0.0.1:3010
 
 # clone baru: bin/yt-dlp tidak ikut repo (40 MB) — ambil dulu
 bash scripts/setup-ytdlp.sh
@@ -107,7 +107,7 @@ gelap/terang/ikut-sistem, PWA manifest + service worker app shell.
 
 ## Langkah Berikutnya
 
-1. Buka `http://192.168.88.92:3010` dari HP/laptop di LAN — putar lagu, coba queue + tema.
+1. Buka `http://127.0.0.1:3010` dari HP/laptop di LAN — putar lagu, coba queue + tema.
 2. `/admin` → login (kredensial di `.env`) untuk ingest link YouTube dan kelola artis.
 3. Backup harian: tambahkan cron `0 3 * * * /root/playfy/scripts/backup.sh`.
 4. Tunnel Cloudflare (opsional, manual): lihat `docs/06-DEPLOY.md` bagian 7.

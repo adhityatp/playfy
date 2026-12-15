@@ -72,6 +72,9 @@ npm run init:env            # buat .env + tampilkan kredensial admin (sekali)
 npm run build               # client (vite) + server (tsup)
 npm start                   # http://192.168.88.92:3010
 
+# clone baru: bin/yt-dlp tidak ikut repo (40 MB) — ambil dulu
+bash scripts/setup-ytdlp.sh
+
 # mode development (hot reload, vite di :5173 proxy /api → :3010)
 npm run dev
 

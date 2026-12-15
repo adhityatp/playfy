@@ -70,7 +70,7 @@ DATA_DIR=./storage
 DB_PATH=./data/playfy.db
 QUOTA_GB=8
 AUDIO_BITRATE=320           # 128/192/256/320/V0
-MAX_TRACK_MINUTES=15
+MAX_TRACK_MINUTES=120        # 15 = lagu biasa; 120 untuk mix/DJ set panjang (cek kuota)
 
 # akses
 REQUIRE_AUTH_FOR_READ=0     # 0 = LAN boleh dengar tanpa login; 1 = semua read wajib admin

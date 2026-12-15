@@ -206,6 +206,7 @@ export function insertTrack(input: InsertTrackInput): TrackRow {
 export interface ListParams {
   q?: string;
   sort?: string;
+  order?: string;
   artist?: string;
   status?: string;
   favorite?: boolean;
@@ -243,15 +244,21 @@ export function listTracks(params: ListParams): { items: Track[]; total: number 
   }
 
   const whereSql = where.length > 0 ? `WHERE ${where.join(" AND ")}` : "";
-  const sortMap: Record<string, string> = {
-    added: "t.added_at DESC",
-    title: "t.title COLLATE NOCASE ASC",
-    artist: "t.artist COLLATE NOCASE ASC, t.title COLLATE NOCASE ASC",
-    played: "t.last_played_at DESC NULLS LAST, t.added_at DESC",
+  const sortMap: Record<string, { expr: string; dir: "ASC" | "DESC" }> = {
+    added: { expr: "t.added_at", dir: "DESC" },
+    title: { expr: "t.title COLLATE NOCASE", dir: "ASC" },
+    artist: { expr: "t.artist COLLATE NOCASE", dir: "ASC" },
+    album: { expr: "t.album COLLATE NOCASE", dir: "ASC" },
+    year: { expr: "t.year", dir: "DESC" },
+    duration: { expr: "t.duration_ms", dir: "DESC" },
+    size: { expr: "t.size_bytes", dir: "DESC" },
+    plays: { expr: "t.play_count", dir: "DESC" },
+    played: { expr: "COALESCE(t.last_played_at, 0)", dir: "DESC" },
+    status: { expr: "t.status", dir: "ASC" },
   };
-  // node:sqlite bundles a recent SQLite; NULLS LAST is supported. Fallback keeps it safe.
-  let orderSql = sortMap[params.sort ?? "added"] ?? sortMap.added;
-  if (params.sort === "played") orderSql = "COALESCE(t.last_played_at, 0) DESC, t.added_at DESC";
+  const chosen = sortMap[params.sort ?? "added"] ?? sortMap.added;
+  const dir = params.order === "asc" ? "ASC" : params.order === "desc" ? "DESC" : chosen.dir;
+  const orderSql = `${chosen.expr} ${dir}, t.title COLLATE NOCASE ASC`;
 
   const rows = db
     .prepare(`SELECT t.* FROM tracks t ${join} ${whereSql} ORDER BY ${orderSql} LIMIT ? OFFSET ?`)

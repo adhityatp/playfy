@@ -118,6 +118,7 @@ Status: **sinkron dengan kode 2026-12-15** (P0–P5 selesai). Monorepo npm works
 │       │   ├── QueuePanel.tsx / ExpandedPlayer.tsx
 │       │   ├── TrackList.tsx   # row generik: play, favorit, queue, download, edit, delete, reorder
 │       │   ├── GroupPicker.tsx / TrackEditModal.tsx / Modal.tsx / ArtistManager.tsx
+│       │   ├── TrackTable.tsx  # datatable admin: sort, search, pager, bulk delete + file
 │       │   └── Icons.tsx       # SVG ikon (play, shuffle, repeat, queue, volume, tema, dll)
 │       ├── hooks/
 │       │   ├── useAuth.ts

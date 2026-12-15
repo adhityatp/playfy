@@ -34,6 +34,7 @@ export interface PlayerState {
   enqueue: (track: Track) => void;
   playNext: (track: Track) => void;
   removeAt: (index: number) => void;
+  removeTracks: (ids: string[]) => void;
   move: (from: number, to: number) => void;
   clearQueue: () => void;
   toggleQueuePanel: (open?: boolean) => void;
@@ -268,6 +269,37 @@ export const usePlayer = create<PlayerState>()(
           return;
         }
         set({ queue, index });
+      },
+
+      removeTracks: (ids) => {
+        const state = get();
+        const removed = new Set(ids);
+        if (removed.size === 0) return;
+        const current = state.queue[state.index];
+        const queue = state.queue.filter((track) => !removed.has(track.id));
+
+        if (queue.length === 0) {
+          audio.pause();
+          ensureSource(undefined);
+          preloader.removeAttribute("src");
+          set({ queue: [], index: 0, isPlaying: false, positionMs: 0, durationMs: 0 });
+          syncMediaSession(undefined);
+          return;
+        }
+
+        if (current && removed.has(current.id)) {
+          const index = Math.min(state.index, queue.length - 1);
+          const track = queue[index];
+          ensureSource(track);
+          audio.currentTime = 0;
+          if (state.isPlaying) void audio.play().catch(() => undefined);
+          set({ queue, index, positionMs: 0, durationMs: track?.durationMs ?? 0 });
+          syncMediaSession(track);
+          return;
+        }
+
+        const index = current ? queue.findIndex((track) => track.id === current.id) : 0;
+        set({ queue, index: Math.max(0, index) });
       },
 
       move: (from, to) => {

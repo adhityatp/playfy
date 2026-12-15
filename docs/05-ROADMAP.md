@@ -144,6 +144,8 @@ mobile 390px           → scrollWidth == clientWidth (0 overflow)
 - [x] UI `/groups`, `/groups/:id` (reorder ↑↓, play all, rename, hapus, tambah lagu)
 - [x] `GroupPicker` modal dari `/library` (buat baru / tambah ke yang ada)
 - [x] Edit metadata modal + delete track + confirm
+- [x] Admin 2 submenu: **Convert** (ingest + job) dan **Daftar lagu** (datatable:
+      sort asc/desc, search, pagination, pilih banyak, hapus + file MP3/cover/peaks)
 - [x] `reconcile` (POST `/api/maintenance/reconcile`) + orphan view di admin, meter storage/kuota
 - [x] Mobile 360/390 px: sidebar → tab bar, now-playing compact, safe-area, 0 overflow
 - [x] PWA manifest + SW app shell (API & audio selalu network) + Media Session artwork

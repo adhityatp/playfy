@@ -28,6 +28,7 @@ tracksRouter.get("/", readGate, (req, res, next) => {
     const { items, total } = listTracks({
       q: typeof req.query.q === "string" ? req.query.q : undefined,
       sort: typeof req.query.sort === "string" ? req.query.sort : undefined,
+      order: typeof req.query.order === "string" ? req.query.order : undefined,
       artist: typeof req.query.artist === "string" ? req.query.artist : undefined,
       status: typeof req.query.status === "string" ? req.query.status : undefined,
       favorite: req.query.favorite === "1",

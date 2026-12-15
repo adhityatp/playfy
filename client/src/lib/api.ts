@@ -68,6 +68,7 @@ export interface LoginPayload {
 export interface TrackQuery {
   q?: string;
   sort?: string;
+  order?: "asc" | "desc";
   artist?: string;
   favorite?: boolean;
   limit?: number;
@@ -78,6 +79,7 @@ function trackQueryString(params: TrackQuery): string {
   const search = new URLSearchParams();
   if (params.q) search.set("q", params.q);
   if (params.sort) search.set("sort", params.sort);
+  if (params.order) search.set("order", params.order);
   if (params.artist) search.set("artist", params.artist);
   if (params.favorite) search.set("favorite", "1");
   if (params.limit !== undefined) search.set("limit", String(params.limit));

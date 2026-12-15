@@ -47,8 +47,9 @@ sehingga frontend tidak memicu error loop.
 ## 2. Tracks (read terbuka, write admin)
 
 ### GET /api/tracks
-Query: `q?`, `sort=added|title|artist|played` (default `added`), `order=asc|desc`,
-`artist` (artist_key), `favorite=0|1`, `status=ready|missing`, `limit=50` (max 200), `offset=0`.
+Query: `q?`, `sort=added|title|artist|album|year|duration|size|plays|played|status` (default `added`),
+`order=asc|desc` (default mengikuti kolom), `artist` (artist_key), `favorite=0|1`,
+`status=ready|missing`, `limit=50` (max 200), `offset=0`.
 
 ```json
 { "items": [{

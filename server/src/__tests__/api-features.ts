@@ -259,6 +259,26 @@ async function main(): Promise<void> {
   });
   check("POST /api/groups tanpa sesi → 401", gated.status === 401, `status=${gated.status}`);
 
+  // --- sort order (asc/desc) dipakai datatable admin ---
+  const sortedAsc = await json("/api/tracks?sort=title&order=asc&limit=200");
+  const ascIds = (sortedAsc.body?.items ?? []).map((track: { id: string }) => track.id) as string[];
+  const ascOk = ascIds.indexOf(TRACK_A) < ascIds.indexOf(TRACK_B) && ascIds.includes(TRACK_A);
+  const sortedDesc = await json("/api/tracks?sort=title&order=desc&limit=200");
+  const descIds = (sortedDesc.body?.items ?? []).map((track: { id: string }) => track.id) as string[];
+  const descOk = descIds.indexOf(TRACK_B) < descIds.indexOf(TRACK_A) && descIds.includes(TRACK_A);
+  check("GET /api/tracks?sort=title&order=asc|desc", ascOk && descOk, `asc=${ascOk} desc=${descOk}`);
+
+  // --- delete track + file (yang dipakai tombol Hapus di admin) ---
+  const fileA = path.join(dirs.audio, `${TRACK_A}.mp3`);
+  const deleteRes = await json(`/api/tracks/${TRACK_A}`, { method: "DELETE", headers: auth });
+  const rowGone = !db.prepare("SELECT id FROM tracks WHERE id = ?").get(TRACK_A);
+  const fileGone = !fs.existsSync(fileA);
+  check(
+    "DELETE /api/tracks/:id menghapus row + file MP3",
+    deleteRes.status === 204 && rowGone && fileGone,
+    `status=${deleteRes.status} rowGone=${rowGone} fileGone=${fileGone}`,
+  );
+
   // --- cleanup ---
   await json(`/api/groups/${groupId}`, { method: "DELETE", headers: auth });
   cleanup();

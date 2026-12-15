@@ -25,15 +25,25 @@ export function JobList({ jobs, loading, onCancel, onRetry }: JobListProps): Rea
   return (
     <section className="card">
       <header className="card-head">
-        <h2>Antrean konversi</h2>
-        <p className="muted small">
-          Maksimal 2 job paralel. Progres muncul real-time; job yang terputus karena restart bisa
-          di-retry.
-        </p>
+        <div className="card-head-row">
+          <div>
+            <h2>Antrean konversi</h2>
+            <p className="muted small">
+              Maksimal 2 job paralel. Progres tampil real-time; job yang terputus karena restart
+              bisa di-retry.
+            </p>
+          </div>
+          <span className="chip chip-small" title="Riwayat tetap tersimpan di database">
+            log selesai/gagal hilang otomatis dalam 10 menit
+          </span>
+        </div>
       </header>
 
       {jobs.length === 0 ? (
-        <p className="muted">Belum ada job. Tempel link di atas untuk memulai.</p>
+        <p className="muted">
+          Belum ada job. Tempel link di atas untuk memulai — log hasil konversi tampil 10 menit,
+          setelah itu hilang dari panel ini (riwayat tetap di database).
+        </p>
       ) : (
         <ul className="job-list">
           {jobs.map((job) => {

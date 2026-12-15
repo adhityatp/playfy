@@ -1,8 +1,20 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Job } from "../../../shared/types";
+import { JOB_LOG_TTL_MS } from "../../../shared/constants";
 import { api } from "../lib/api";
 
 const ACTIVE: Job["status"][] = ["queued", "running"];
+
+/**
+ * Job aktif selalu tampil. Job yang sudah selesai/gagal/batal hanya tampil
+ * 10 menit sejak update terakhir, supaya panel antrean tidak menumpuk.
+ * Baris tetap tersimpan di DB (audit), hanya disembunyikan dari UI.
+ */
+export function visibleJobs(jobs: Job[], now: number): Job[] {
+  return jobs.filter(
+    (job) => ACTIVE.includes(job.status) || now - (job.updatedAt || job.createdAt) < JOB_LOG_TTL_MS,
+  );
+}
 
 export interface UseJobs {
   jobs: Job[];
@@ -12,12 +24,15 @@ export interface UseJobs {
 }
 
 export function useJobs(limit = 15): UseJobs {
-  const [jobs, setJobs] = useState<Job[]>([]);
+  const [allJobs, setAllJobs] = useState<Job[]>([]);
+  const [now, setNow] = useState(() => Date.now());
   const [loading, setLoading] = useState(true);
   const sources = useRef<Map<string, EventSource>>(new Map());
 
+  const jobs = useMemo(() => visibleJobs(allJobs, now), [allJobs, now]);
+
   const upsert = useCallback((job: Job) => {
-    setJobs((current) => {
+    setAllJobs((current) => {
       const index = current.findIndex((item) => item.id === job.id);
       if (index === -1) return [job, ...current];
       const next = [...current];
@@ -29,7 +44,7 @@ export function useJobs(limit = 15): UseJobs {
   const refresh = useCallback(async () => {
     try {
       const data = await api.jobs(limit);
-      setJobs(data.items);
+      setAllJobs(data.items);
     } finally {
       setLoading(false);
     }
@@ -38,8 +53,11 @@ export function useJobs(limit = 15): UseJobs {
   useEffect(() => {
     void refresh();
     const timer = window.setInterval(() => void refresh(), 4000);
+    // Re-evaluate TTL even when no new job data arrives.
+    const ticker = window.setInterval(() => setNow(Date.now()), 15_000);
     return () => {
       window.clearInterval(timer);
+      window.clearInterval(ticker);
       for (const source of sources.current.values()) source.close();
       sources.current.clear();
     };

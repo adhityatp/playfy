@@ -157,6 +157,15 @@ jawaban user 2026-12-15, kecuali yang ditandai "terbuka".
 - **Konsekuensi**: jalankan `systemctl daemon-reexec` sekali (tanpa mematikan container
   lama), lalu `docker compose up -d`. Jika terulang setelah upgrade, ulangi perintah itu.
 
+## ADR-022: Log job di UI hanya 10 menit (bukan permanen)
+- **Alasan**: user ingin panel Convert tidak menumpuk; riwayat lengkap tetap dibutuhkan untuk
+  audit, jadi cukup disembunyikan dari UI, bukan dihapus dari DB.
+- **Implementasi**: `JOB_LOG_TTL_MS = 10 menit` di `shared/constants.ts`;
+  `visibleJobs()` menyaring job terminal berdasarkan `updatedAt`. Job `queued`/`running`
+  selalu tampil. Ticker 15 detik + polling 4 detik membuat log hilang tanpa reload.
+- **Konsekuensi**: baris `jobs` di DB tidak pernah dipangkas otomatis (bisa dibersihkan manual
+  bila perlu); tabel jadi ringan karena UI hanya menerima limit 15 job terbaru.
+
 ## Sudah Ditutup (2026-12-15)
 
 | # | Pertanyaan | Jawaban |

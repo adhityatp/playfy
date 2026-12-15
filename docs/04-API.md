@@ -182,7 +182,8 @@ Heartbeat `: ping` 15 s. Client menutup EventSource setelah `done`/`failed`.
 Fallback polling `GET /api/jobs/:id` tiap 1,5 s bila SSE gagal.
 
 ### GET /api/jobs?active=1 → job `queued|running`
-### GET /api/jobs?limit=20 → job terbaru (panel admin, auto-purge tampilan 3 menit setelah selesai)
+### GET /api/jobs?limit=20 → job terbaru. UI hanya menampilkan job aktif + job selesai/gagal
+yang berumur < **10 menit** (`JOB_LOG_TTL_MS`); baris lama tetap tersimpan di DB.
 ### DELETE /api/jobs/:id  (admin) → cancel (SIGTERM anak + cleanup tmp) → 204
 
 ---

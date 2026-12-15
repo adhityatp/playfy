@@ -92,9 +92,10 @@ docker compose up -d --build
 ```
 
 Yang sudah jalan: login admin (user+pass+captcha), ingest 1–10 link YouTube → MP3 320k
-dengan progress real-time, library (search, sort, filter artis, favorit, pagination,
-multi-select), halaman artis + rename/merge, halaman grup manual + reorder, admin 2 submenu
-(**Convert** + **Daftar lagu** datatable: sort, search, pilih banyak, hapus lagu + file), player bar
+dengan progress real-time (log job tampil 10 menit lalu hilang otomatis), library (search,
+sort, filter artis, favorit, pagination, multi-select), halaman artis + rename/merge,
+halaman grup manual + reorder, admin 2 submenu (**Convert** + **Daftar lagu** datatable:
+sort, search, pilih banyak, hapus lagu + file), player bar
 Spotify-style (shuffle, prev/next, repeat, seek, volume, queue panel, fullscreen, keyboard,
 Media Session), riwayat putar, reconcile orphan, streaming Range (206/416), tema
 gelap/terang/ikut-sistem, PWA manifest + service worker app shell.

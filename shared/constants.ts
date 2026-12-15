@@ -9,3 +9,6 @@ export type SortKey = (typeof SORT_KEYS)[number];
 export const SESSION_MAX_AGE_SEC = 30 * 24 * 60 * 60;
 export const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 export const LOGIN_MAX_FAILS = 5;
+
+/** Log job selesai/gagal tetap tampil di UI selama 10 menit, lalu hilang otomatis. */
+export const JOB_LOG_TTL_MS = 10 * 60 * 1000;
